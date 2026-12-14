@@ -1,0 +1,71 @@
+{
+  "name": "pahladtech-teledisco",
+  "version": "0.10.0",
+  "description": "PahladTech TeleDisco - use Telegram as an unlimited disk drive on Windows",
+  "main": "main.js",
+  "author": "PahladTech",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/test-envio-cifra.js && node test/test-sync.js && node test/test-pastas.js && node test/test-login-cache.js && node test/test-icones.js && node test/test-drive.js",
+    "dist": "node build/limpar-dist.js && electron-builder --win nsis portable && node build/limpar-dist.js"
+  },
+  "build": {
+    "appId": "tech.pahladtech.teledisco",
+    "productName": "PahladTech TeleDisco",
+    "copyright": "Created by PahladTech",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "renderer/**",
+      "assets/**"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor",
+        "to": "vendor",
+        "filter": [
+          "rclone.exe",
+          "winfsp.msi",
+          "LICENSE*"
+        ]
+      }
+    ],
+    "compression": "maximum",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "include": "build/installer.nsh",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PahladTech TeleDisco",
+      "artifactName": "PahladTech-TeleDisco-${version}-instalador.${ext}"
+    },
+    "portable": {
+      "artifactName": "PahladTech-TeleDisco-${version}-portatil.${ext}"
+    }
+  },
+  "dependencies": {
+    "big-integer": "^1.6.52",
+    "qrcode": "^1.5.4",
+    "telegram": "^2.26.22"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  }
+}
