@@ -53,10 +53,10 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "PahladTech TeleDisco",
-      "artifactName": "PahladTech-TeleDisco-${version}-instalador.${ext}"
+      "artifactName": "PahladTech-TeleDisco-${version}-installer.${ext}"
     },
     "portable": {
-      "artifactName": "PahladTech-TeleDisco-${version}-portatil.${ext}"
+      "artifactName": "PahladTech-TeleDisco-${version}-portable.${ext}"
     }
   },
   "dependencies": {

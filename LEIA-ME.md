@@ -17,7 +17,7 @@ Overview, download, screenshots and how to build: see [README.md](README.md).
 
 - `rodar.bat` — development mode
 - `npm test` — tests (sync, folders, login/cache, icons and real drive with fake storage; the last one needs WinFsp)
-- `build.bat` — generates `dist\PahladTech-TeleDisco-<version>-instalador.exe` and `-portatil.exe`
+- `build.bat` — generates `dist\PahladTech-TeleDisco-<version>-installer.exe` and `-portable.exe`
 - `publicar-github.ps1` — pushes the code + Release with both .exe files (fixed names for the "latest" link)
 
 ## History

@@ -18,8 +18,8 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest/download/PahladTech-TeleDisco-Instalador.exe"><b>⬇ Download the installer</b></a> &nbsp;·&nbsp;
-  <a href="../../releases/latest/download/PahladTech-TeleDisco-Portatil.exe"><b>⬇ Download the portable version</b></a>
+  <a href="../../releases/latest/download/PahladTech-TeleDisco-Installer.exe"><b>⬇ Download the installer</b></a> &nbsp;·&nbsp;
+  <a href="../../releases/latest/download/PahladTech-TeleDisco-Portable.exe"><b>⬇ Download the portable version</b></a>
 </p>
 
 > [!WARNING]
@@ -61,8 +61,8 @@ Telegram does not limit the total space you store, only the size of each file (2
 
 | File | For whom |
 |---|---|
-| [**PahladTech-TeleDisco-Instalador.exe**](../../releases/latest/download/PahladTech-TeleDisco-Instalador.exe) | Installs with a shortcut, starts with Windows and also installs WinFsp |
-| [**PahladTech-TeleDisco-Portatil.exe**](../../releases/latest/download/PahladTech-TeleDisco-Portatil.exe) | Runs without installing; keeps the data in the `TeleDisco-dados` folder next to the .exe |
+| [**PahladTech-TeleDisco-Installer.exe**](../../releases/latest/download/PahladTech-TeleDisco-Installer.exe) | Installs with a shortcut, starts with Windows and also installs WinFsp |
+| [**PahladTech-TeleDisco-Portable.exe**](../../releases/latest/download/PahladTech-TeleDisco-Portable.exe) | Runs without installing; keeps the data in the `TeleDisco-dados` folder next to the .exe |
 
 1. Download one of the files above (or see all versions in [Releases](../../releases)).
 2. If "Windows protected your PC" appears, click **More info › Run anyway** (the program has no paid digital signature).

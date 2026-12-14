@@ -1,6 +1,6 @@
 # Publishes PahladTech TeleDisco to GitHub: code + README and, on the Releases page, the installer and the
-# portable version with FIXED NAMES (PahladTech-TeleDisco-Instalador.exe / PahladTech-TeleDisco-Portatil.exe). That way the link
-#   https://github.com/<account>/pahladtech-teledisco/releases/latest/download/PahladTech-TeleDisco-Instalador.exe
+# portable version with FIXED NAMES (PahladTech-TeleDisco-Installer.exe / PahladTech-TeleDisco-Portable.exe). That way the link
+#   https://github.com/<account>/pahladtech-teledisco/releases/latest/download/PahladTech-TeleDisco-Installer.exe
 # always points to the newest version.
 # Usage: run build.bat first, then:  .\publicar-github.ps1
 param([string]$Repo = "pahladtech-teledisco")
@@ -8,8 +8,8 @@ $ErrorActionPreference = "Continue"   # gh writes warnings to stderr; PowerShell
 Set-Location $PSScriptRoot
 
 $Versao = (Get-Content package.json -Raw -Encoding UTF8 | ConvertFrom-Json).version
-$inst = "dist\PahladTech-TeleDisco-$Versao-instalador.exe"
-$port = "dist\PahladTech-TeleDisco-$Versao-portatil.exe"
+$inst = "dist\PahladTech-TeleDisco-$Versao-installer.exe"
+$port = "dist\PahladTech-TeleDisco-$Versao-portable.exe"
 if (-not (Test-Path $inst) -or -not (Test-Path $port)) { "Missing the .exe files for version $Versao in dist\ (run build.bat)"; exit 1 }
 
 # safety: the app key and login data never go into the repository
@@ -44,7 +44,7 @@ gh repo edit "$login/$Repo" --add-topic telegram --add-topic windows --add-topic
 # copies with fixed names for the Release
 $tmp = Join-Path $env:TEMP "teledisco-release"
 New-Item -ItemType Directory -Force $tmp | Out-Null
-$a1 = Join-Path $tmp "PahladTech-TeleDisco-Instalador.exe"; $a2 = Join-Path $tmp "PahladTech-TeleDisco-Portatil.exe"
+$a1 = Join-Path $tmp "PahladTech-TeleDisco-Installer.exe"; $a2 = Join-Path $tmp "PahladTech-TeleDisco-Portable.exe"
 Copy-Item $inst $a1 -Force
 Copy-Item $port $a2 -Force
 
@@ -57,8 +57,8 @@ $notas = @"
 Turn Telegram into an **unlimited HD** on Windows: a drive letter in File Explorer, with everything stored in a private channel of your own account.
 
 **Downloads:**
-- **PahladTech-TeleDisco-Instalador.exe:** installs with a shortcut, starts with Windows and also installs WinFsp.
-- **PahladTech-TeleDisco-Portatil.exe:** runs without installing; keeps the data in the TeleDisco-dados folder next to the .exe.
+- **PahladTech-TeleDisco-Installer.exe:** installs with a shortcut, starts with Windows and also installs WinFsp.
+- **PahladTech-TeleDisco-Portable.exe:** runs without installing; keeps the data in the TeleDisco-dados folder next to the .exe.
 
 Windows 10 and 11 (64 bits). Login by **QR Code** or phone, and the login stays saved.
 
@@ -85,5 +85,5 @@ Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
 
 "READY: https://github.com/$login/$Repo"
 "RELEASE: https://github.com/$login/$Repo/releases/tag/$tag"
-"LINK1: https://github.com/$login/$Repo/releases/latest/download/PahladTech-TeleDisco-Instalador.exe"
-"LINK2: https://github.com/$login/$Repo/releases/latest/download/PahladTech-TeleDisco-Portatil.exe"
+"LINK1: https://github.com/$login/$Repo/releases/latest/download/PahladTech-TeleDisco-Installer.exe"
+"LINK2: https://github.com/$login/$Repo/releases/latest/download/PahladTech-TeleDisco-Portable.exe"
